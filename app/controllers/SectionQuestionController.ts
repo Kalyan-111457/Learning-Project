@@ -1,8 +1,9 @@
 import { SectionQuestionService } from "../services/SectionQuestionService";
 import { SectionQuestion } from "../models/SectionQuestions";
-import { Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
+import { Authorized, Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
 
 
+@Authorized()
 @JsonController("/questions")
 export class SectionQuestionController {
     private readonly service: SectionQuestionService;

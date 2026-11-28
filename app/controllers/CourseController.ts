@@ -1,9 +1,10 @@
 import { CourseService } from "../services/CourseService";
 
 import { CourseTable } from "../models/Course";
-import { Body, Get, HttpCode, JsonController, Param, Post, QueryParam } from "routing-controllers";
+import { Authorized, Body, Get, HttpCode, JsonController, Param, Post, QueryParam } from "routing-controllers";
 
 
+@Authorized()
 @JsonController("/courses")
 export class CourseController{
     private readonly service:CourseService;
