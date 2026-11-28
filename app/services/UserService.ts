@@ -1,11 +1,15 @@
 import { UserRepository } from "../Repositories/UsersRepository";
 import { UserTable } from "../models/User";
+import { SessionService } from "./SessionService";
+import { BadRequestError, UnauthorizedError } from "routing-controllers";
 
 export class UserService {
     private readonly Repository: UserRepository;
+    private readonly SessionService: SessionService;
 
     constructor() {
         this.Repository = new UserRepository();
+        this.SessionService = new SessionService();
     }
 
     async CreateAndUpdateService(Userdetails: UserTable) {
@@ -54,7 +58,7 @@ export class UserService {
         return await this.Repository.ListOfUsers();
     }
 
-    async loginusers(id: number, email: string, password: string) {
+    async loginusers(id: number, email: string, password: string, userAgent?: string, ipAddress?: string) {
 
 
         if (!email.toLowerCase().endsWith('@gmail.com')) {
@@ -72,10 +76,21 @@ export class UserService {
 
 
         if (id <= 0) {
-            return "The id must be less than Zero"
+            throw new BadRequestError("The id must be greater than zero");
         }
 
-        return await this.Repository.UserLogin(id, email, password);
+        const user = await this.Repository.UserLogin(id, email, password);
+
+        if (!user) {
+            throw new UnauthorizedError("Invalid id, email or password");
+        }
+
+        const tokens = await this.SessionService.createSession(user, userAgent, ipAddress);
+
+        return {
+            message: "User has been successfully logged in",
+            ...tokens
+        };
     }
 
 

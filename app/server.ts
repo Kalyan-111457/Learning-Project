@@ -7,5 +7,11 @@ import { SectionQuestionController } from "./controllers/SectionQuestionControll
 import { EnrollmentController } from "./controllers/EnrollmentController";
 import { SectionProgressController } from "./controllers/SectionProgressController";
 
-const app = createExpressServer({ controllers: [UserController, CourseController, CourseSectionController, SectionQuestionController, EnrollmentController, SectionProgressController] });
+import { authorizationChecker, currentUserChecker } from "./middlewares/AuthChecker";
+
+const app = createExpressServer({
+    controllers: [UserController, CourseController, CourseSectionController, SectionQuestionController, EnrollmentController, SectionProgressController],
+    authorizationChecker,
+    currentUserChecker
+});
 app.listen(3000, () => console.log("Server running on http://localhost:3000"));

@@ -1,8 +1,9 @@
 import { EnrollmentService } from "../services/EnrollmentService";
 import { Enrollment } from "../models/EnrollmentModel";
-import { Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
+import { Authorized, Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
 
 
+@Authorized()
 @JsonController("/enrollments")
 export class EnrollmentController {
     private readonly service: EnrollmentService;

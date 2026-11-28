@@ -1,8 +1,9 @@
 import { SectionProgressService } from "../services/SectionProgressService";
 import { SectionProgress } from "../models/SectionProgress";
-import { Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
+import { Authorized, Body, Get, HttpCode, JsonController, Param, Post } from "routing-controllers";
 
 
+@Authorized()
 @JsonController("/sectionprogress")
 export class SectionProgressController {
     private readonly service: SectionProgressService;

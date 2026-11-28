@@ -161,11 +161,7 @@ export class UserRepository {
             }
         })
 
-        if (!checkuserexist) {
-            return "User Was Not Found"
-        }
-
-        return "User has Been SuccessFull Login"
+        return checkuserexist;
 
     }
 }
