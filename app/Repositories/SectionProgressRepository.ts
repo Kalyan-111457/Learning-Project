@@ -1,6 +1,18 @@
 import { PrismaClient } from "@prisma/client";
 import { SectionProgress } from "../models/SectionProgress";
 
+interface SectionWithProgress {
+    progress: unknown[];
+}
+
+interface EnrollmentWithSections {
+    course: {
+        id: number;
+        title: string;
+        sections: SectionWithProgress[];
+    };
+}
+
 export class SectionProgressRepository {
     private readonly prisma: PrismaClient;
 
@@ -297,14 +309,14 @@ async GetCourseProgressByUserId(userId: number) {
     });
 
     // Step 3: Calculate course progress
-    const courseprogress = enrollments.map((enrollment) => {
+    const courseprogress = enrollments.map((enrollment: EnrollmentWithSections) => {
 
         const sections = enrollment.course.sections;
 
         const totalSections = sections.length;
 
         const completedSections = sections.filter(
-            (section) => section.progress.length > 0
+            (section: SectionWithProgress) => section.progress.length > 0
         ).length;
 
         const percentage = totalSections === 0
