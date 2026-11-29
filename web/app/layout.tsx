@@ -13,20 +13,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-
     >
       <body >
-
         <StoreProvider>
-
-      
-
-
-        {children}
-
-          </StoreProvider>
-
-
+          {children}
+        </StoreProvider>
       </body>
     </html>
   );
