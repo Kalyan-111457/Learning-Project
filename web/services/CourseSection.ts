@@ -1,38 +1,27 @@
 import api from "./api";
-import { CourseSection } from "@/types/CourseSection";
+import { CourseSections } from "@/types/CourseSection";
 
-export const updateandcreatesection=async (data:CourseSection)=>{
-
-    const response=await api.post("/sections/createandupdatesection",data);
-
-    return response.data
+export const CreateAndUpdateSection=async(data:CourseSections)=>{
+    return await api.post("/sections/createandupdatesection",data);
 }
 
-export const allsections=async()=>{
-    const response=await api.get("/sections/AllSections");
-    return response.data
-}
-
-export const sectionsbycourse=async(id:number)=>{
-    const response=await api.get(`/sections/course/${id}`);
-
-    return response.data
-}
-
-export const getsectionbyid=async(id:number)=>{
-    const response=await api.post(`/sections/${id}`);
-
-    return response.data
+export const AllSectionsData=async()=>{
+    return await api.get("/sections/AllSections");
 }
 
 
-export const deletesection=async(id:number)=>{
-    const response=await api.post( `/sections/deletesection/${id}`);
-    return response.data
+export const sectionsbasedoncourseId=async(courseid:number)=>{
+    return await api.post(`/sections/course/${courseid}`);
 }
 
+export const sectionbyid=async(sectionid:number)=>{
+    return await api.post(`/sections/${sectionid}`);
+}
 
-export const reordersectionsbasedoncourseid=async(id:number)=>{
-    const response=await api.post(`/sections/reorder/${id}`);
-    return response.data
+export const deletesection=async(sectionid:number)=>{
+    return await api.post(`/sections/deletesection/${sectionid}`);
+}
+
+export const reordersectionsbasedoncourseid=async(courseid:number)=>{
+    return await api.post(`/sections/reorder/${courseid}`);
 }
