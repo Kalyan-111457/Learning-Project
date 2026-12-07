@@ -12,6 +12,10 @@ import { authorizationChecker, currentUserChecker } from "./middlewares/AuthChec
 const app = createExpressServer({
     controllers: [UserController, CourseController, CourseSectionController, SectionQuestionController, EnrollmentController, SectionProgressController],
     authorizationChecker,
-    currentUserChecker
+    currentUserChecker,
+    cors: {
+        origin: process.env.FRONTEND_URL ?? "http://localhost:4000",
+        credentials: true
+    }
 });
 app.listen(3000, () => console.log("Server running on http://localhost:3000"));

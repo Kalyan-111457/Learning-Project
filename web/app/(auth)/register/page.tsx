@@ -1,7 +1,1 @@
-export default function RegisterPage() {
-  return (
-    <div>
-      <h1>Register</h1>
-    </div>
-  );
-}
+"use client";import{FormEvent,useState}from"react";import{createandupdateuser}from"@/services/UserService";export default function Page(){const[message,setMessage]=useState("");async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);try{await createandupdateuser({fullname:String(f.get("fullname")),Email:String(f.get("email")),password:String(f.get("password")),IsAdmin:false,Address:String(f.get("address")),PhoneNo:String(f.get("phone")),isdeleted:false});setMessage("Registration successful. You can now log in.")}catch(x:unknown){setMessage(x instanceof Error?x.message:"Registration failed")}}return <main><h1>Register</h1><form onSubmit={submit}><input name="fullname" placeholder="Full name" required/><input name="email" type="email" placeholder="Gmail address" required/><input name="password" type="password" placeholder="Password" required/><input name="address" placeholder="Address" required/><input name="phone" placeholder="Phone number" required/><button>Register</button></form><p>{message}</p></main>}

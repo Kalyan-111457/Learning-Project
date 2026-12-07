@@ -1,7 +1,1 @@
-export default function ProgressPage() {
-  return (
-    <div>
-      <h1>Progress</h1>
-    </div>
-  );
-}
+"use client";import {FormEvent,useState}from"react";import api from "@/services/api";export default function Page(){const[id,setId]=useState("");const[data,setData]=useState<unknown>(null);const[error,setError]=useState("");async function load(e:FormEvent){e.preventDefault();setError("");try{setData((await api.get(`/sectionprogress/user/${id}/courseprogress`)).data)}catch(x:unknown){setError(x instanceof Error?x.message:"Request failed")}}return <main><h1>Progress</h1><form onSubmit={load}><input type="number" min="1" value={id} onChange={e=>setId(e.target.value)} placeholder="User ID" required/><button>Load progress</button></form>{error&&<p className="error">{error}</p>}<pre>{JSON.stringify(data,null,2)}</pre></main>}

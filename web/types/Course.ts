@@ -4,7 +4,7 @@ export interface Course {
     description: string,
     thumbnail: string,
     level: string,
-    isPublished: Boolean
+    isPublished: boolean
 }
 
 export interface CourseCreation {
@@ -12,7 +12,7 @@ export interface CourseCreation {
     description: string,
     thumbnail: string,
     level: string,
-    isPublished: Boolean
+    isPublished: boolean
 }
 
 export interface SelectedCourse{
