@@ -19,7 +19,7 @@ export class EnrollmentService {
             throw new Error("the course id must be greater than zero");
         }
 
-        await this.enrollmentrepository.CreateEnrollment(data);
+        return await this.enrollmentrepository.CreateEnrollment(data);
     }
 
 
@@ -67,7 +67,7 @@ export class EnrollmentService {
             throw new Error("the id must be greater than zero");
         }
 
-        await this.enrollmentrepository.deleteenrollment(id);
+        return await this.enrollmentrepository.deleteenrollment(id);
     }
 
 }

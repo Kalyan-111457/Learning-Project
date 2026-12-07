@@ -1,7 +1,1 @@
-export default function LoginPage() {
-  return (
-    <div>
-      <h1>Login</h1>
-    </div>
-  );
-}
+"use client";import{FormEvent,useState}from"react";import{useRouter}from"next/navigation";import{login}from"@/services/UserService";export default function Page(){const r=useRouter();const[id,setId]=useState("");const[email,setEmail]=useState("");const[password,setPassword]=useState("");const[error,setError]=useState("");async function submit(e:FormEvent){e.preventDefault();try{const x=await login(Number(id),email,password);localStorage.setItem("accessToken",x.accessToken);localStorage.setItem("refreshToken",x.refreshToken);r.push("/dashboard")}catch(x:unknown){setError(x instanceof Error?x.message:"Login failed")}}return <main><h1>Login</h1><form onSubmit={submit}><input type="number" min="1" placeholder="User ID" value={id} onChange={e=>setId(e.target.value)} required/><input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)} required/><button>Login</button></form>{error&&<p className="error">{error}</p>}</main>}

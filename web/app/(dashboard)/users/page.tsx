@@ -1,7 +1,1 @@
-export default function UsersPage() {
-  return (
-    <div>
-      <h1>Users</h1>
-    </div>
-  );
-}
+import ResourceList from "@/app/ResourceList";export default function Page(){return <ResourceList title="Users" url="/Users/ListOfUsers" method="post"/>}
