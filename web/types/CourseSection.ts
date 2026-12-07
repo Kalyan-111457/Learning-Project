@@ -6,7 +6,7 @@ export interface CourseSections{
     content:string,
     videoUrl:string,
     order?:number,
-    isdeleted?:Boolean
+    isdeleted?:boolean
 }
 
 

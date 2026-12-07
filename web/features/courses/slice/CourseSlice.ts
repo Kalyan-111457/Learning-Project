@@ -5,21 +5,21 @@ import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 
 export const Createcourseasync=createAsyncThunk("/courses/createcourse",async(data:Course)=>{
-    await createcourse(data);
+    return await createcourse(data);
 })
 
 
 export const deletecourseasync=createAsyncThunk( "/courses/deletecourse/",async(id:number)=>{
-    await deletecourse(id);
+    return await deletecourse(id);
 })
 
 export const getallcourses=createAsyncThunk("/courses/AllCourses",async()=>{
-    await AllCourses();
+    return await AllCourses();
 })
 
 
 export const publishcourseasync=createAsyncThunk("/courses/publishcourses",async(id:number)=>{
-    await publishcourse(id);
+    return await publishcourse(id);
 })
 
 const initialState:SelectedCourse={
@@ -52,11 +52,11 @@ export const Courseslice=createSlice({
             state.error=null;
         })
         .addCase(Createcourseasync.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.courses.push(action.payload)
         })
         .addCase(Createcourseasync.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.error=action.error.message ?? "course creation failed";
         })
 
@@ -69,7 +69,7 @@ export const Courseslice=createSlice({
             state.courses=state.courses.filter((course)=>course.id!=action.payload);
             state.loading=false
         }).addCase(deletecourseasync.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.error=action.error.message ?? "Course deletion failed"
         })
 
@@ -90,7 +90,7 @@ export const Courseslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(publishcourseasync.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
 
             const index=state.courses.findIndex((course)=>course.id==action.payload.id);
 
@@ -101,7 +101,7 @@ export const Courseslice=createSlice({
 
 
         }).addCase(publishcourseasync.rejected,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.error=action.error.message ?? "publish course failed";
         })
 
@@ -111,3 +111,4 @@ export const Courseslice=createSlice({
 
     }
 })
+export default Courseslice.reducer;

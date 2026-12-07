@@ -1,24 +1,25 @@
 import { User, UserState } from "@/types/User";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { createandupdateuser, listofusers, login } from "@/services/UserService";
-import { deletecourse } from "@/services/CourseService";
+import { deleteuser as deleteUserRequest } from "@/services/UserService";
 
 export const UserCreation = createAsyncThunk("/Users/CreateAndUpdate", async (data: User) => {
-    await createandupdateuser(data);
+    return await createandupdateuser(data);
 })
 
 export const deleteuser = createAsyncThunk("/Users/DeleteUser", async (id: number) => {
-    await deletecourse(id);
+    await deleteUserRequest(id);
+    return id;
 })
 
 
 export const listofusersdetails = createAsyncThunk("/Users/ListOfUsers", async () => {
-    await listofusers();
+    return await listofusers();
 });
 
 
-export const loginuser = createAsyncThunk("/Users/Login", async (email: string, password: string) => {
-    await login(email, password);
+export const loginuser = createAsyncThunk("/Users/Login", async (data: { id:number; email:string; password:string }) => {
+    return await login(data.id, data.email, data.password);
 })
 
 
@@ -46,7 +47,7 @@ const usersslice = createSlice({
             state.error = action.payload;
         },
 
-        selecteduser(state, action: PayloadAction<User | undefined>) {
+        selecteduser(state, action: PayloadAction<User | null>) {
             state.selecteduser = action.payload
         }
 
@@ -95,12 +96,8 @@ const usersslice = createSlice({
         builder.addCase(loginuser.pending,(state,action)=>{
             state.loading=true,
             state.error=null
-        }).addCase(loginuser.fulfilled,(state,action)=>{
-            const index=state.users.findIndex((user)=>user.Email==action.payload && user.password==action.payload);
-
-            if(index!=-1){
-                return action.payload;
-            }
+        }).addCase(loginuser.fulfilled,(state)=>{
+            state.loading=false;
         }).addCase(loginuser.rejected,(state,action)=>{
             state.error=action.error.message ?? "login user failed"
         })
@@ -108,3 +105,4 @@ const usersslice = createSlice({
     },
 
 })
+export default usersslice.reducer;

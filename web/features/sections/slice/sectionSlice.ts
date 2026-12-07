@@ -3,30 +3,30 @@ import { CourseSections,CourseSectionReducer } from "@/types/CourseSection";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export const createandupdatesection=createAsyncThunk("/sections/createandupdatesection",async(data:CourseSections)=>{
-    await CreateAndUpdateSection(data);
+    return await CreateAndUpdateSection(data);
 })
 
 export const allsectionsdata=createAsyncThunk("/sections/AllSections",async()=>{
-    await AllSectionsData();
+    return await AllSectionsData();
 })
 
 
 export const sectionsbasedoncourse_id=createAsyncThunk("/sections/course",async(id:number)=>{
-    await sectionsbasedoncourseId(id);
+    return await sectionsbasedoncourseId(id);
 })
 
 
 export const sectionby_id=createAsyncThunk("/sections/id",async(id:number)=>{
-    await sectionbyid(id);
+    return await sectionbyid(id);
 })
 
 
 export const deletesection_id=createAsyncThunk("/sections/deletesection",async(id:number)=>{
-    await deletesection(id);
+    return await deletesection(id);
 })
 
-export const reordersectionbasedoncourse_id=createAsyncThunk("/sections/reorder",async(courseid:number)=>{
-    await reordersectionsbasedoncourseid(courseid);
+export const reordersectionbasedoncourse_id=createAsyncThunk("/sections/reorder",async(data:{courseid:number;sectionIds:number[]})=>{
+    return await reordersectionsbasedoncourseid(data.courseid,data.sectionIds);
 });
 
 
@@ -60,7 +60,7 @@ const createsectionslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(createandupdatesection.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
 
 
             const index=state.AllCourseSection.findIndex((coursesection)=>coursesection.id==action.payload.id);
@@ -84,7 +84,7 @@ const createsectionslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(allsectionsdata.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.AllCourseSection=action.payload;
         }).addCase(allsectionsdata.rejected,(state,action)=>{
             state.error=action.error.message ?? "all sections data is rejected";
@@ -96,7 +96,7 @@ const createsectionslice=createSlice({
             state.error=null
         }).addCase(sectionsbasedoncourse_id.fulfilled,(state,action)=>{
             state.loading=false
-            state.coursesection=state.AllCourseSection.filter((coursesection)=>coursesection.courseId==action.payload);
+            state.AllCourseSection=action.payload;
         }).addCase(sectionsbasedoncourse_id.rejected,(state,action)=>{
             state.error=action.error.message ?? "sections based on course id is failed";
         })
@@ -106,8 +106,8 @@ const createsectionslice=createSlice({
             state.loading=false;
             state.error=null
         }).addCase(sectionby_id.fulfilled,(state,action)=>{
-            state.loading=true,
-            state.coursesection=state.AllCourseSection.filter((allsections)=>allsections.id==action.payload);
+            state.loading=false;
+            state.coursesection=action.payload;
         }).addCase(sectionby_id.rejected,(state,action)=>{
             state.error=action.error.message ?? "section by id details got rejected"
         })
@@ -128,12 +128,13 @@ const createsectionslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(reordersectionbasedoncourse_id.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
 
-            state.AllCourseSection=state.AllCourseSection.filter((coursesection)=>coursesection.courseId==action.payload);
+            state.AllCourseSection=action.payload;
         }).addCase(reordersectionbasedoncourse_id.rejected,(state,action)=>{
             state.error=action.error.message ?? "reorder detilas got failed";
         })
     },
 
 })
+export default createsectionslice.reducer;

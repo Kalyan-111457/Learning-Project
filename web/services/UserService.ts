@@ -1,4 +1,3 @@
-import { error } from "console";
 import api from "./api";
 import { User } from "@/types/User";
 
@@ -15,13 +14,14 @@ export const deleteuser=async(id:number)=>{
 
 
 export const listofusers=async()=>{
-    const response=await api.get("/Users/ListOfUsers");
+    const response=await api.post("/Users/ListOfUsers");
     return response.data
 }
 
-export const login=async(email:string,password:string)=>{
+export const login=async(id:number,email:string,password:string)=>{
     const response=await api.post("/Users/Login",null,{
         params:{
+            id,
             email,
             password
         }

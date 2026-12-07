@@ -1,7 +1,1 @@
-export default function SectionsPage() {
-  return (
-    <div>
-      <h1>Sections</h1>
-    </div>
-  );
-}
+import ResourceList from "@/app/ResourceList";export default function Page(){return <ResourceList title="Sections" url="/sections/AllSections"/>}

@@ -1,7 +1,1 @@
-export default function CoursesPage() {
-  return (
-    <div>
-      <h1>Courses</h1>
-    </div>
-  );
-}
+import ResourceList from "@/app/ResourceList";export default function Page(){return <ResourceList title="Courses" url="/courses/AllCourses"/>}

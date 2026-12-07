@@ -1,8 +1,8 @@
 export interface Enrollment{
     id?:number,
-    UserId:number,
-    CourseId:number,
-    enrolledAt:Date
+    userId:number,
+    courseId:number,
+    enrolledAt?:string
 }
 
 

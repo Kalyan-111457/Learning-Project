@@ -1,32 +1,32 @@
-import { AllEnrollments, checkenrollment, CreateEnrollment, deleteenrollment, getenrollmetsbasedoncourseid } from "@/services/EnrollmentService";
+import { AllEnrollments, checkenrollment, CreateEnrollment, deleteenrollment, getenrollmentsbasedonuserid as getEnrollmentsByUser, getenrollmetsbasedoncourseid } from "@/services/EnrollmentService";
 import { Enrollment,EnrollmentReducer } from "@/types/Enrollment";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 
 
 const createenrollmets=createAsyncThunk("/enrollments/createenrollment",async(data:Enrollment)=>{
-    await CreateEnrollment(data);
+    return await CreateEnrollment(data);
 })
 const allenrollments=createAsyncThunk("/enrollment/AllEnrollments",async()=>{
-    await AllEnrollments();
+    return await AllEnrollments();
 })
 
 const getenrollmentsbasedonuserid=createAsyncThunk("/enrollment/user",async(userId:number)=>{
-    await getenrollmetsbasedoncourseid(userId);
+    return await getEnrollmentsByUser(userId);
 })
 
 
 const getenrollmentbasedoncourseid=createAsyncThunk("/enrollments/course",async(courseid:number)=>{
-    await getenrollmetsbasedoncourseid(courseid);
+    return await getenrollmetsbasedoncourseid(courseid);
 })
 
 
 const checkenrollments=createAsyncThunk("/enrollment/checkenrollment",async(data:Enrollment)=>{
-    await checkenrollment(data);
+    return await checkenrollment(data);
 })
 
 const delete_enrollment=createAsyncThunk("/enrollmwnt/deleteenrollment",async(id:number)=>{
-    await deleteenrollment(id);
+    return await deleteenrollment(id);
 })
 
 
@@ -77,7 +77,7 @@ const createenrollmentslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(allenrollments.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.AllEnrollments=action.payload;
         }).addCase(allenrollments.rejected,(state,action)=>{
             state.error=action.error.message ?? "All Enrollments ws Rejected";
@@ -89,10 +89,10 @@ const createenrollmentslice=createSlice({
             state.loading=true,
             state.error=null
 
-        }).addCase(getenrollmentbasedoncourseid.fulfilled,(state,action)=>{
-            state.loading=false,
-            state.AllEnrollments=state.AllEnrollments.filter((course)=>course.CourseId==action.payload);
-        }).addCase(getenrollmentbasedoncourseid.rejected,(state,action)=>{
+        }).addCase(getenrollmentsbasedonuserid.fulfilled,(state,action)=>{
+            state.loading=false;
+            state.AllEnrollments=action.payload;
+        }).addCase(getenrollmentsbasedonuserid.rejected,(state,action)=>{
             state.error=action.error.message ?? "get enrollment based on course id rejected";
         })
 
@@ -101,7 +101,7 @@ const createenrollmentslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(getenrollmentbasedoncourseid.fulfilled,(state,action)=>{
-            state.AllEnrollments=state.AllEnrollments.filter((course)=>course.CourseId==action.payload);
+            state.AllEnrollments=action.payload;
             state.loading=false
         }).addCase(getenrollmentbasedoncourseid.rejected,(state,action)=>{
             state.error=action.error.message ?? "Get Enrollments based on course id is failed";
@@ -113,7 +113,7 @@ const createenrollmentslice=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(delete_enrollment.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             state.AllEnrollments=state.AllEnrollments.filter((course)=>course.id!=action.payload);
 
         }).addCase(delete_enrollment.rejected,(state,action)=>{
@@ -121,4 +121,5 @@ const createenrollmentslice=createSlice({
         })
     },
 })
+export default createenrollmentslice.reducer;
 

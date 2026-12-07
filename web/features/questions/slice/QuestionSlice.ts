@@ -1,33 +1,32 @@
 import { AllQuestions, CreateAndUpdateQuestions, deleteQuestionById, QuestionById, QuestionsBasedonSectionId, reorderquestionbasedonsectionid } from "@/services/CourseSectionQuestions";
 import { CourseSectionQuestion,CourseSectionQuestionReducer } from "@/types/CourseSectionQuestions";
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { act } from "react";
 
 export const createandupdatequestions=createAsyncThunk("/questions/createandupdatequestion",async(data:CourseSectionQuestion)=>{
-    await CreateAndUpdateQuestions(data);
+    return await CreateAndUpdateQuestions(data);
 })
 
 
 export const allquestions=createAsyncThunk("/questions/AllQuestions",async()=>{
-    await AllQuestions();
+    return await AllQuestions();
 })
 
 export const QuestionsBasedonSection_Id=createAsyncThunk("/questions/section",async(sectionid:number)=>{
-    await QuestionsBasedonSectionId(sectionid)
+    return await QuestionsBasedonSectionId(sectionid)
 })
 
 
 export const QuestionBy_Id=createAsyncThunk("/questions/id",async(Questionid:number)=>{
-    await QuestionById(Questionid);
+    return await QuestionById(Questionid);
 })
 
 export const deletequestionbyid=createAsyncThunk("questions/questionid",async(questionid:number)=>{
-    await deleteQuestionById(questionid);
+    return await deleteQuestionById(questionid);
 })
 
 
-export const reorderquestionsbasedonsection_id=createAsyncThunk("questions/reorder",async(sectionid:number)=>{
-    await reorderquestionbasedonsectionid(sectionid);
+export const reorderquestionsbasedonsection_id=createAsyncThunk("questions/reorder",async(data:{sectionid:number;questionIds:number[]})=>{
+    return await reorderquestionbasedonsectionid(data.sectionid,data.questionIds);
 })
 
 
@@ -62,7 +61,7 @@ const createsliceforQuestions=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(createandupdatequestions.fulfilled,(state,action)=>{
-            state.loading=false,
+            state.loading=false;
             const index=state.AllCourseSectionQuestion.findIndex((courseQuestions)=>courseQuestions.id==action.payload.id);
 
 
@@ -96,7 +95,7 @@ const createsliceforQuestions=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(QuestionsBasedonSection_Id.fulfilled,(state,action)=>{
-            state.AllCourseSectionQuestion=state.AllCourseSectionQuestion.filter((coursequestion)=>coursequestion.sectionId==action.payload.id);
+            state.AllCourseSectionQuestion=action.payload;
 
             state.loading=false
         }).addCase(QuestionsBasedonSection_Id.rejected,(state,action)=>{
@@ -108,7 +107,7 @@ const createsliceforQuestions=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(QuestionBy_Id.fulfilled,(state,action)=>{
-            state.SelecetdSectionQuestion=state.AllCourseSectionQuestion.find((course)=>course.sectionId==action.payload.sectionId);
+            state.SelecetdSectionQuestion=action.payload;
             state.loading=false
         }).addCase(QuestionBy_Id.rejected,(state,action)=>{
             state.error=action.error.message ?? "Question By Id is rejected";
@@ -131,7 +130,7 @@ const createsliceforQuestions=createSlice({
             state.loading=true,
             state.error=null
         }).addCase(reorderquestionsbasedonsection_id.fulfilled,(state,action)=>{
-            state.AllCourseSectionQuestion=state.AllCourseSectionQuestion.filter((course)=>course.sectionId==action.payload.id);
+            state.AllCourseSectionQuestion=action.payload;
             state.loading=false
         }).addCase(reorderquestionsbasedonsection_id.rejected,(state,action)=>{
             state.error=action.error.message ?? "Reorder Questions has rejeted";
@@ -141,3 +140,4 @@ const createsliceforQuestions=createSlice({
 
     },
 })
+export default createsliceforQuestions.reducer;
