@@ -171,12 +171,6 @@ export default function CourseForm({ course, onSubmit, onCancel }: CourseFormPro
 
             </div>
 
-
-
-
-
-
-
         </form>
     )
 
